@@ -6,10 +6,10 @@ import { isAdmin } from '@/lib/permissions';
 // GET - Fetch single product
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }  // ✅ Promise type
 ) {
   try {
-    const { id } = await params;
+    const { id } = await params;  // ✅ await karo
 
     const product = await prisma.product.findUnique({
       where: { id },
@@ -39,7 +39,7 @@ export async function GET(
 // PUT - Update product (Admin only)
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }  // ✅ Promise type
 ) {
   try {
     const user = await getUserFromSession();
@@ -51,7 +51,7 @@ export async function PUT(
       );
     }
 
-    const { id } = await params;
+    const { id } = await params;  // ✅ await karo
     const { name, description, price, imageUrl, stock, category } = await request.json();
 
     // Check if product exists
@@ -112,7 +112,7 @@ export async function PUT(
 // DELETE - Delete product (Admin only)
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }  // ✅ Promise type
 ) {
   try {
     const user = await getUserFromSession();
@@ -124,7 +124,7 @@ export async function DELETE(
       );
     }
 
-    const { id } = await params;
+    const { id } = await params;  // ✅ await karo
 
     // Check if product exists
     const existingProduct = await prisma.product.findUnique({
@@ -172,7 +172,7 @@ export async function DELETE(
 // PATCH - Partial update (Admin only)
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }  // ✅ Promise type
 ) {
   try {
     const user = await getUserFromSession();
@@ -184,7 +184,7 @@ export async function PATCH(
       );
     }
 
-    const { id } = await params;
+    const { id } = await params;  // ✅ await karo
     const updates = await request.json();
 
     // Check if product exists

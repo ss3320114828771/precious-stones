@@ -68,9 +68,6 @@ export default async function CartPage() {
         include: {
           product: true,
         },
-        // Remove orderBy if createdAt doesn't exist, or use a field that exists
-        // If you want to order by something, use a field that exists in your CartItem model
-        // For now, we'll remove ordering to avoid the error
       },
     },
   }) as CartWithItems | null;
@@ -97,7 +94,7 @@ export default async function CartPage() {
               Looks like you haven&apos;t added any items to your cart yet.
             </p>
             <Link
-              href="/products"
+              href="/shop"
               className="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold hover:scale-105 transition-all"
             >
               Start Shopping
@@ -186,7 +183,7 @@ export default async function CartPage() {
             {/* Continue Shopping */}
             <div className="mt-4 text-center">
               <Link
-                href="/products"
+                href="/shop"
                 className="text-sm text-pink-400 hover:text-pink-300 transition-colors"
               >
                 ← Continue Shopping
@@ -204,7 +201,7 @@ export default async function CartPage() {
             {cart.items.slice(0, 4).map((item: CartItemType) => (
               <Link
                 key={item.product.id}
-                href={`/products/${item.product.id}`}
+                href={`/shop/${item.product.id}`}
                 className="group bg-white/10 backdrop-blur-lg rounded-xl p-4 hover:scale-105 transition-all"
               >
                 <div className="relative h-32 mb-3 rounded-lg overflow-hidden">
